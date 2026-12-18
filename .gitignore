@@ -1,0 +1,12 @@
+# Local build products and downloaded upstream inputs
+/src/
+/pkg/
+*.pkg.tar.*
+*.tar.xz
+*.tar.sign
+*.patch.zst
+*.patch.zst.sig
+*.log
+*.pem
+*.key
+__pycache__/

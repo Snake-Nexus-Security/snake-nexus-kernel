@@ -1,0 +1,121 @@
+diff --git a/.SRCINFO b/.SRCINFO
+index a2cbeb3..92669a6 100644
+--- a/.SRCINFO
++++ b/.SRCINFO
+@@ -1,5 +1,5 @@
+-pkgbase = linux
+-	pkgdesc = Linux
++pkgbase = linux-nexus
++	pkgdesc = Snake Nexus Linux
+ 	pkgver = 7.3.8.arch1
+ 	pkgrel = 1
+ 	url = https://github.com/archlinux/linux
+@@ -47,14 +47,15 @@ pkgbase = linux
+ 	b2sums = 3e04101dd7f3cd9f5d50f70a7d719e06be1e01e8d581c588198d43295297f4eb20ac34971860bb85515aa6169f24ecc27314debff79e3e8b15bc1c07f4de9798
+ 	b2sums = SKIP
+ 	source_x86_64 = config.x86_64
+-	b2sums_x86_64 = 119cee1019bc9cb1f16be0ad390abc147b9998c85027063b42e28a93cb4315faa0cbeffc4554bd9ce91ff6da076818053dbad48451f9f2c525906d6fc90d2d82
++	sha256sums_x86_64 = 3b6bf9ee7ba00a258f4b5cdb94088f2eb3756118aae7ca07df5017b6a5835f43
++	b2sums_x86_64 = 0318b58a0ba2323e6e88147a3744f2506e81f7b2d215a476b48e07046fdcb5e4b5349e911dda33796db9ead5ba69486c43bef9bc22009d60338ee5b80c14c171
+ 
+-pkgname = linux
+-	pkgdesc = The Linux kernel and modules
++pkgname = linux-nexus
++	pkgdesc = The Snake Nexus Linux kernel and modules
+ 	depends = coreutils
+ 	depends = initramfs
+ 	depends = kmod
+-	optdepends = linux-headers: headers and scripts for building modules
++	optdepends = linux-nexus-headers: headers and scripts for building modules
+ 	optdepends = linux-firmware: firmware images needed for some devices
+ 	optdepends = scx-scheds: to use sched-ext schedulers
+ 	optdepends = wireless-regdb: to set the correct wireless channels of your country
+@@ -62,11 +63,9 @@ pkgname = linux
+ 	provides = NTSYNC-MODULE
+ 	provides = VIRTUALBOX-GUEST-MODULES
+ 	provides = WIREGUARD-MODULE
+-	replaces = virtualbox-guest-modules-arch
+-	replaces = wireguard-arch
+ 
+-pkgname = linux-headers
+-	pkgdesc = Headers and scripts for building modules for the Linux kernel
++pkgname = linux-nexus-headers
++	pkgdesc = Headers and scripts for building modules for the Snake Nexus Linux kernel
+ 	depends = binutils
+ 	depends = glibc
+ 	depends = libelf
+@@ -78,5 +77,5 @@ pkgname = linux-headers
+ 	depends = zstd
+ 	provides = LINUX-HEADERS
+ 
+-pkgname = linux-docs
+-	pkgdesc = Documentation for the Linux kernel
++pkgname = linux-nexus-docs
++	pkgdesc = Documentation for the Snake Nexus Linux kernel
+diff --git a/PKGBUILD b/PKGBUILD
+index 9a4af39..ea9ff63 100644
+--- a/PKGBUILD
++++ b/PKGBUILD
+@@ -1,9 +1,9 @@
+ # Maintainer: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+ 
+-pkgbase=linux
++pkgbase=linux-nexus
+ pkgver=7.3.8.arch1
+ pkgrel=1
+-pkgdesc='Linux'
++pkgdesc='Snake Nexus Linux'
+ url='https://github.com/archlinux/linux'
+ arch=(
+   x86_64
+@@ -53,19 +53,20 @@ validpgpkeys=(
+   647F28654894E3BD457199BE38DBBDC86092693E  # Greg Kroah-Hartman
+   83BC8889351B5DEBBB68416EB8AC08600F108CDF  # Jan Alexander Steffens (heftig)
+ )
++sha256sums=('92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec'
++            'SKIP'
++            'a0ec177eb3a93f03227724b7a509f2aa91f78ed25cbfa24f0758b0b8fc927133'
++            'SKIP')
++sha256sums_x86_64=('3b6bf9ee7ba00a258f4b5cdb94088f2eb3756118aae7ca07df5017b6a5835f43')
+ b2sums=('5873e9fbacb6f5e5e8fbea280bd0372bc3b4dfd532716ec64910fda23191e7890e9b63e7da2eb9349211e3bf8f7e33a55f5385c6febd389a78b49498e00971ad'
+         'SKIP'
+         '3e04101dd7f3cd9f5d50f70a7d719e06be1e01e8d581c588198d43295297f4eb20ac34971860bb85515aa6169f24ecc27314debff79e3e8b15bc1c07f4de9798'
+         'SKIP')
+-b2sums_x86_64=('119cee1019bc9cb1f16be0ad390abc147b9998c85027063b42e28a93cb4315faa0cbeffc4554bd9ce91ff6da076818053dbad48451f9f2c525906d6fc90d2d82')
++b2sums_x86_64=('0318b58a0ba2323e6e88147a3744f2506e81f7b2d215a476b48e07046fdcb5e4b5349e911dda33796db9ead5ba69486c43bef9bc22009d60338ee5b80c14c171')
+ 
+ # https://www.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc
+-sha256sums=('92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec'
+-            'SKIP'
+-            'a0ec177eb3a93f03227724b7a509f2aa91f78ed25cbfa24f0758b0b8fc927133'
+-            'SKIP')
+ 
+-export KBUILD_BUILD_HOST=archlinux
++export KBUILD_BUILD_HOST=nexus-kernel
+ export KBUILD_BUILD_USER=$pkgbase
+ export KBUILD_BUILD_TIMESTAMP="$(date -Ru${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"
+ 
+@@ -125,10 +126,6 @@ _package() {
+     VIRTUALBOX-GUEST-MODULES
+     WIREGUARD-MODULE
+   )
+-  replaces=(
+-    virtualbox-guest-modules-arch
+-    wireguard-arch
+-  )
+ 
+   cd $_srcname
+   local modulesdir="$pkgdir/usr/lib/modules/$(<version)"
+diff --git a/config.x86_64 b/config.x86_64
+index 4ddb9a3..5577bb6 100644
+--- a/config.x86_64
++++ b/config.x86_64
+@@ -11872,7 +11872,7 @@ CONFIG_INTEGRITY_AUDIT=y
+ # CONFIG_DEFAULT_SECURITY_TOMOYO is not set
+ # CONFIG_DEFAULT_SECURITY_APPARMOR is not set
+ CONFIG_DEFAULT_SECURITY_DAC=y
+-CONFIG_LSM="landlock,lockdown,yama,integrity,bpf"
++CONFIG_LSM="landlock,lockdown,yama,integrity,apparmor,bpf"
+ 
+ #
+ # Kernel hardening options
